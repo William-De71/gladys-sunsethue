@@ -1,0 +1,1416 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "Sunsethue",
+  "description": {
+    "en": "Sunset and sunrise quality forecasts, golden and blue hours, for your scenes.",
+    "fr": "Qualité prévue des couchers et levers de soleil, heures dorée et bleue, pour vos scènes.",
+    "de": "Qualitätsprognose für Sonnenuntergang und -aufgang, goldene und blaue Stunde, für Szenen.",
+    "es": "Previsión de calidad de puestas y salidas de sol, horas dorada y azul, para sus escenas."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-sunsethue:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["environment", "leisure"],
+  "keywords": [
+    "sunset",
+    "sunrise",
+    "coucher de soleil",
+    "lever de soleil",
+    "Sonnenuntergang",
+    "puesta de sol",
+    "golden hour",
+    "heure dorée",
+    "blue hour",
+    "photography"
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-sunsethue/main/cover.jpg",
+  "transports": ["cloud"],
+  "location": true,
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Sunsethue",
+        "fr": "Sunsethue",
+        "de": "Sunsethue",
+        "es": "Sunsethue"
+      },
+      "description": {
+        "en": "Sunsethue forecasts how beautiful a sunrise or a sunset will be (its colors on the clouds), up to three days ahead, from the ICON weather model, 4 times a day, between 55° S and 70° N. It needs your own free API key: create an account on sunsethue.com, open the API portal and generate a key (one per account). The free plan gives 1,000 credits a day for personal, non-commercial use; a place costs about 120. The data stays Sunsethue’s: the widgets name it, as its terms ask.",
+        "fr": "Sunsethue prévoit la beauté d’un lever ou d’un coucher de soleil (ses couleurs sur les nuages), jusqu’à trois jours à l’avance, à partir du modèle météo ICON, 4 fois par jour, entre 55° S et 70° N. Il faut votre propre clé d’API gratuite : créez un compte sur sunsethue.com, ouvrez le portail API et générez une clé (une par compte). L’offre gratuite donne 1 000 crédits par jour pour un usage personnel et non commercial ; un lieu en coûte environ 120. Les données restent celles de Sunsethue : les widgets le citent, comme ses conditions le demandent.",
+        "de": "Sunsethue sagt voraus, wie schön ein Sonnenaufgang oder -untergang wird (seine Farben an den Wolken), bis zu drei Tage im Voraus, auf Basis des Wettermodells ICON, 4-mal am Tag, zwischen 55° S und 70° N. Dafür brauchen Sie einen eigenen kostenlosen API-Schlüssel: Konto auf sunsethue.com anlegen, das API-Portal öffnen und einen Schlüssel erzeugen (einer pro Konto). Der kostenlose Tarif gibt 1.000 Credits am Tag für private, nicht kommerzielle Nutzung; ein Ort kostet etwa 120. Die Daten bleiben die von Sunsethue: Die Widgets nennen es, wie die Bedingungen verlangen.",
+        "es": "Sunsethue prevé lo bonita que será una salida o una puesta de sol (sus colores en las nubes), hasta tres días antes, con el modelo meteorológico ICON, 4 veces al día, entre 55° S y 70° N. Necesita su propia clave de API gratuita: cree una cuenta en sunsethue.com, abra el portal de la API y genere una clave (una por cuenta). El plan gratuito da 1000 créditos al día para uso personal y no comercial; un lugar cuesta unos 120. Los datos siguen siendo de Sunsethue: los widgets lo citan, como piden sus condiciones."
+      },
+      "links": [
+        {
+          "url": "https://sunsethue.com/dev-api",
+          "label": {
+            "en": "Sunsethue API (sign up, key)",
+            "fr": "API Sunsethue (inscription, clé)",
+            "de": "Sunsethue-API (Anmeldung, Schlüssel)",
+            "es": "API de Sunsethue (registro, clave)"
+          }
+        },
+        {
+          "url": "https://github.com/William-De71/gladys-sunsethue/blob/main/docs/en.md",
+          "label": {
+            "en": "Integration documentation",
+            "fr": "Documentation de l’intégration",
+            "de": "Dokumentation der Integration",
+            "es": "Documentación de la integración"
+          }
+        }
+      ]
+    },
+    {
+      "key": "api_key",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "en": "API key",
+        "fr": "Clé d’API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
+      },
+      "description": {
+        "en": "From the API portal of sunsethue.com. It is shown only once there: keep it.",
+        "fr": "Depuis le portail API de sunsethue.com. Elle n’y est affichée qu’une fois : conservez-la.",
+        "de": "Aus dem API-Portal von sunsethue.com. Er wird dort nur einmal angezeigt: Bewahren Sie ihn auf.",
+        "es": "Del portal de la API de sunsethue.com. Solo se muestra una vez: guárdela."
+      }
+    },
+    {
+      "key": "places",
+      "type": "section",
+      "label": {
+        "en": "Places",
+        "fr": "Lieux",
+        "de": "Orte",
+        "es": "Lugares"
+      },
+      "description": {
+        "en": "Choose a house of Gladys, or type coordinates (a viewpoint, a holiday home). Each place becomes a device in the Discover tab. Up to three places: each one costs about 120 credits a day.",
+        "fr": "Choisissez une maison de Gladys, ou saisissez des coordonnées (un point de vue, une résidence secondaire). Chaque lieu devient un appareil dans l’onglet Découverte. Jusqu’à trois lieux : chacun coûte environ 120 crédits par jour.",
+        "de": "Wählen Sie ein Gladys-Haus oder geben Sie Koordinaten ein (ein Aussichtspunkt, ein Ferienhaus). Jeder Ort wird ein Gerät im Reiter Entdecken. Bis zu drei Orte: jeder kostet etwa 120 Credits am Tag.",
+        "es": "Elija una casa de Gladys o escriba coordenadas (un mirador, una segunda residencia). Cada lugar se convierte en un dispositivo en la pestaña Descubrir. Hasta tres lugares: cada uno cuesta unos 120 créditos al día."
+      }
+    },
+    {
+      "key": "house_1",
+      "type": "select",
+      "source": "houses",
+      "label": {
+        "en": "House",
+        "fr": "Maison",
+        "de": "Haus",
+        "es": "Casa"
+      },
+      "description": {
+        "en": "Its location in Gladys (Settings > Houses) is used.",
+        "fr": "Sa position dans Gladys (Paramètres > Maisons) est utilisée.",
+        "de": "Seine Position in Gladys (Einstellungen > Häuser) wird verwendet.",
+        "es": "Se usa su ubicación en Gladys (Ajustes > Casas)."
+      },
+      "required": false
+    },
+    {
+      "key": "coords_1",
+      "type": "string",
+      "label": {
+        "en": "Or coordinates",
+        "fr": "Ou des coordonnées",
+        "de": "Oder Koordinaten",
+        "es": "O coordenadas"
+      },
+      "description": {
+        "en": "Latitude, longitude. Win over the house (a viewpoint, a holiday home).",
+        "fr": "Latitude, longitude. Prioritaires sur la maison (point de vue, résidence secondaire).",
+        "de": "Breite, Länge. Haben Vorrang vor dem Haus (Aussichtspunkt, Ferienhaus).",
+        "es": "Latitud, longitud. Tienen prioridad sobre la casa (mirador, segunda residencia)."
+      },
+      "placeholder": {
+        "en": "43.2965, 5.3698",
+        "fr": "43.2965, 5.3698",
+        "de": "43.2965, 5.3698",
+        "es": "43.2965, 5.3698"
+      },
+      "required": false
+    },
+    {
+      "key": "place_2_section",
+      "type": "section",
+      "label": {
+        "en": "Place 2",
+        "fr": "Lieu 2",
+        "de": "Ort 2",
+        "es": "Lugar 2"
+      }
+    },
+    {
+      "key": "house_2",
+      "type": "select",
+      "source": "houses",
+      "label": {
+        "en": "House",
+        "fr": "Maison",
+        "de": "Haus",
+        "es": "Casa"
+      },
+      "description": {
+        "en": "Its location in Gladys (Settings > Houses) is used.",
+        "fr": "Sa position dans Gladys (Paramètres > Maisons) est utilisée.",
+        "de": "Seine Position in Gladys (Einstellungen > Häuser) wird verwendet.",
+        "es": "Se usa su ubicación en Gladys (Ajustes > Casas)."
+      },
+      "required": false
+    },
+    {
+      "key": "coords_2",
+      "type": "string",
+      "label": {
+        "en": "Or coordinates",
+        "fr": "Ou des coordonnées",
+        "de": "Oder Koordinaten",
+        "es": "O coordenadas"
+      },
+      "description": {
+        "en": "Latitude, longitude. Win over the house (a viewpoint, a holiday home).",
+        "fr": "Latitude, longitude. Prioritaires sur la maison (point de vue, résidence secondaire).",
+        "de": "Breite, Länge. Haben Vorrang vor dem Haus (Aussichtspunkt, Ferienhaus).",
+        "es": "Latitud, longitud. Tienen prioridad sobre la casa (mirador, segunda residencia)."
+      },
+      "placeholder": {
+        "en": "43.2965, 5.3698",
+        "fr": "43.2965, 5.3698",
+        "de": "43.2965, 5.3698",
+        "es": "43.2965, 5.3698"
+      },
+      "required": false
+    },
+    {
+      "key": "place_3_section",
+      "type": "section",
+      "label": {
+        "en": "Place 3",
+        "fr": "Lieu 3",
+        "de": "Ort 3",
+        "es": "Lugar 3"
+      }
+    },
+    {
+      "key": "house_3",
+      "type": "select",
+      "source": "houses",
+      "label": {
+        "en": "House",
+        "fr": "Maison",
+        "de": "Haus",
+        "es": "Casa"
+      },
+      "description": {
+        "en": "Its location in Gladys (Settings > Houses) is used.",
+        "fr": "Sa position dans Gladys (Paramètres > Maisons) est utilisée.",
+        "de": "Seine Position in Gladys (Einstellungen > Häuser) wird verwendet.",
+        "es": "Se usa su ubicación en Gladys (Ajustes > Casas)."
+      },
+      "required": false
+    },
+    {
+      "key": "coords_3",
+      "type": "string",
+      "label": {
+        "en": "Or coordinates",
+        "fr": "Ou des coordonnées",
+        "de": "Oder Koordinaten",
+        "es": "O coordenadas"
+      },
+      "description": {
+        "en": "Latitude, longitude. Win over the house (a viewpoint, a holiday home).",
+        "fr": "Latitude, longitude. Prioritaires sur la maison (point de vue, résidence secondaire).",
+        "de": "Breite, Länge. Haben Vorrang vor dem Haus (Aussichtspunkt, Ferienhaus).",
+        "es": "Latitud, longitud. Tienen prioridad sobre la casa (mirador, segunda residencia)."
+      },
+      "placeholder": {
+        "en": "43.2965, 5.3698",
+        "fr": "43.2965, 5.3698",
+        "de": "43.2965, 5.3698",
+        "es": "43.2965, 5.3698"
+      },
+      "required": false
+    },
+    {
+      "key": "options",
+      "type": "section",
+      "label": {
+        "en": "Options",
+        "fr": "Options",
+        "de": "Optionen",
+        "es": "Opciones"
+      }
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Language of the texts",
+        "fr": "Langue des textes",
+        "de": "Sprache der Texte",
+        "es": "Idioma de los textos"
+      },
+      "description": {
+        "en": "Feature names, scene texts and status. Automatic: the language of your dashboard once a widget has been shown.",
+        "fr": "Noms des fonctionnalités, textes des scènes et état. Automatique : la langue de votre tableau de bord dès qu’un widget a été affiché.",
+        "de": "Namen der Funktionen, Szenentexte und Status. Automatisch: die Sprache Ihres Dashboards, sobald ein Widget angezeigt wurde.",
+        "es": "Nombres de las funciones, textos de escenas y estado. Automático: el idioma de su panel en cuanto se haya mostrado un widget."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "English",
+            "de": "English",
+            "es": "English"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "Français",
+            "fr": "Français",
+            "de": "Français",
+            "es": "Français"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "Deutsch",
+            "fr": "Deutsch",
+            "de": "Deutsch",
+            "es": "Deutsch"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Español",
+            "fr": "Español",
+            "de": "Español",
+            "es": "Español"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "key": "check_places",
+      "timeout_seconds": 90,
+      "label": {
+        "en": "Check the places",
+        "fr": "Vérifier les lieux",
+        "de": "Orte prüfen",
+        "es": "Comprobar los lugares"
+      },
+      "description": {
+        "en": "Reads Sunsethue now (about 30 credits a place) and shows each forecast and the credits of the day.",
+        "fr": "Lit Sunsethue tout de suite (environ 30 crédits par lieu) et affiche chaque prévision et les crédits du jour.",
+        "de": "Liest Sunsethue sofort (etwa 30 Credits pro Ort) und zeigt jede Vorhersage und die Credits des Tages.",
+        "es": "Lee Sunsethue ahora (unos 30 créditos por lugar) y muestra cada previsión y los créditos del día."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "next_event",
+      "icon": "sunset",
+      "label": {
+        "en": "Sunset forecast",
+        "fr": "Prévision du coucher",
+        "de": "Sonnenuntergang",
+        "es": "Previsión del ocaso"
+      },
+      "description": {
+        "en": "The quality of the next sunset or sunrise, its golden and blue hours.",
+        "fr": "La qualité du prochain coucher ou lever de soleil, ses heures dorée et bleue.",
+        "de": "Die Qualität des nächsten Sonnenuntergangs oder -aufgangs, goldene und blaue Stunde.",
+        "es": "La calidad de la próxima puesta o salida de sol, sus horas dorada y azul."
+      },
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "required": false,
+          "description": {
+            "en": "Leave empty for the first place.",
+            "fr": "Laisser vide pour le premier lieu.",
+            "de": "Leer lassen für den ersten Ort.",
+            "es": "Dejar vacío para el primer lugar."
+          }
+        },
+        {
+          "key": "event",
+          "type": "select",
+          "default": "sunset",
+          "label": {
+            "en": "Event",
+            "fr": "Événement",
+            "de": "Ereignis",
+            "es": "Evento"
+          },
+          "options": [
+            {
+              "value": "sunset",
+              "label": {
+                "en": "Sunset",
+                "fr": "Coucher de soleil",
+                "de": "Sonnenuntergang",
+                "es": "Puesta de sol"
+              }
+            },
+            {
+              "value": "sunrise",
+              "label": {
+                "en": "Sunrise",
+                "fr": "Lever de soleil",
+                "de": "Sonnenaufgang",
+                "es": "Amanecer"
+              }
+            },
+            {
+              "value": "next",
+              "label": {
+                "en": "The next one",
+                "fr": "Le prochain",
+                "de": "Das nächste",
+                "es": "El próximo"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "outlook",
+      "icon": "sunrise",
+      "label": {
+        "en": "Three-day outlook",
+        "fr": "Prévisions sur 3 jours",
+        "de": "Drei-Tage-Ausblick",
+        "es": "Previsión a 3 días"
+      },
+      "description": {
+        "en": "The six sunrises and sunsets of the next three days, the best one first.",
+        "fr": "Les six levers et couchers de soleil des trois prochains jours, le plus beau en titre.",
+        "de": "Die sechs Sonnenauf- und -untergänge der nächsten drei Tage, der schönste zuerst.",
+        "es": "Las seis salidas y puestas de sol de los próximos tres días, la mejor primero."
+      },
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "required": false,
+          "description": {
+            "en": "Leave empty for the first place.",
+            "fr": "Laisser vide pour le premier lieu.",
+            "de": "Leer lassen für den ersten Ort.",
+            "es": "Dejar vacío para el primer lugar."
+          }
+        }
+      ]
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "forecast_changed",
+      "label": {
+        "en": "Sunsethue: forecast changed",
+        "fr": "Sunsethue : prévision changée",
+        "de": "Sunsethue: Vorhersage geändert",
+        "es": "Sunsethue: previsión cambiada"
+      },
+      "description": {
+        "en": "The quality class of the next sunrise or sunset changed, or the next one has its first forecast (after the previous one is over).",
+        "fr": "La classe de qualité du prochain lever ou coucher de soleil a changé, ou le suivant a sa première prévision (une fois le précédent passé).",
+        "de": "Die Qualitätsklasse des nächsten Sonnenauf- oder -untergangs hat sich geändert, oder der nächste hat seine erste Vorhersage (nach dem vorherigen).",
+        "es": "La clase de calidad de la próxima salida o puesta de sol cambió, o la siguiente tiene su primera previsión (tras la anterior)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "required": false,
+          "description": {
+            "en": "Leave empty for any.",
+            "fr": "Laissez vide pour tous.",
+            "de": "Leer lassen für alle.",
+            "es": "Déjelo vacío para todos."
+          }
+        },
+        {
+          "key": "event_type",
+          "type": "select",
+          "label": {
+            "en": "Event",
+            "fr": "Événement",
+            "de": "Ereignis",
+            "es": "Evento"
+          },
+          "description": {
+            "en": "Leave empty for any.",
+            "fr": "Laissez vide pour tous.",
+            "de": "Leer lassen für alle.",
+            "es": "Déjelo vacío para todos."
+          },
+          "options": [
+            {
+              "value": "sunset",
+              "label": {
+                "en": "Sunset",
+                "fr": "Coucher de soleil",
+                "de": "Sonnenuntergang",
+                "es": "Puesta de sol"
+              }
+            },
+            {
+              "value": "sunrise",
+              "label": {
+                "en": "Sunrise",
+                "fr": "Lever de soleil",
+                "de": "Sonnenaufgang",
+                "es": "Amanecer"
+              }
+            }
+          ],
+          "required": false
+        },
+        {
+          "key": "quality_class",
+          "type": "multi_select",
+          "label": {
+            "en": "Qualities",
+            "fr": "Qualités",
+            "de": "Qualitäten",
+            "es": "Calidades"
+          },
+          "description": {
+            "en": "Leave empty for any.",
+            "fr": "Laissez vide pour tous.",
+            "de": "Leer lassen für alle.",
+            "es": "Déjelo vacío para todos."
+          },
+          "options": [
+            {
+              "value": "poor",
+              "label": {
+                "en": "Poor",
+                "fr": "Médiocre",
+                "de": "Schwach",
+                "es": "Pobre"
+              }
+            },
+            {
+              "value": "fair",
+              "label": {
+                "en": "Fair",
+                "fr": "Moyen",
+                "de": "Mäßig",
+                "es": "Regular"
+              }
+            },
+            {
+              "value": "good",
+              "label": {
+                "en": "Good",
+                "fr": "Bon",
+                "de": "Gut",
+                "es": "Bueno"
+              }
+            },
+            {
+              "value": "great",
+              "label": {
+                "en": "Great",
+                "fr": "Très bon",
+                "de": "Sehr gut",
+                "es": "Muy bueno"
+              }
+            },
+            {
+              "value": "excellent",
+              "label": {
+                "en": "Excellent",
+                "fr": "Exceptionnel",
+                "de": "Hervorragend",
+                "es": "Excelente"
+              }
+            }
+          ],
+          "required": false
+        },
+        {
+          "key": "change",
+          "type": "multi_select",
+          "label": {
+            "en": "Changes",
+            "fr": "Changements",
+            "de": "Änderungen",
+            "es": "Cambios"
+          },
+          "description": {
+            "en": "Leave empty for any.",
+            "fr": "Laissez vide pour tous.",
+            "de": "Leer lassen für alle.",
+            "es": "Déjelo vacío para todos."
+          },
+          "options": [
+            {
+              "value": "new",
+              "label": {
+                "en": "Next event",
+                "fr": "Événement suivant",
+                "de": "Nächstes Ereignis",
+                "es": "Evento siguiente"
+              }
+            },
+            {
+              "value": "up",
+              "label": {
+                "en": "Better",
+                "fr": "Meilleure",
+                "de": "Besser",
+                "es": "Mejor"
+              }
+            },
+            {
+              "value": "down",
+              "label": {
+                "en": "Worse",
+                "fr": "Moins bonne",
+                "de": "Schlechter",
+                "es": "Peor"
+              }
+            }
+          ],
+          "required": false
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "event_type",
+          "type": "string",
+          "label": {
+            "en": "Event",
+            "fr": "Événement",
+            "de": "Ereignis",
+            "es": "Evento"
+          },
+          "description": {
+            "en": "sunrise or sunset.",
+            "fr": "sunrise ou sunset.",
+            "de": "sunrise oder sunset.",
+            "es": "sunrise o sunset."
+          }
+        },
+        {
+          "key": "day",
+          "type": "string",
+          "label": {
+            "en": "Day",
+            "fr": "Jour",
+            "de": "Tag",
+            "es": "Día"
+          },
+          "description": {
+            "en": "today, tomorrow or day_after.",
+            "fr": "today, tomorrow ou day_after.",
+            "de": "today, tomorrow oder day_after.",
+            "es": "today, tomorrow o day_after."
+          }
+        },
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Date (YYYY-MM-DD)",
+            "fr": "Date (AAAA-MM-JJ)",
+            "de": "Datum (JJJJ-MM-TT)",
+            "es": "Fecha (AAAA-MM-DD)"
+          }
+        },
+        {
+          "key": "time",
+          "type": "string",
+          "label": {
+            "en": "Time (HH:MM)",
+            "fr": "Heure (HH:MM)",
+            "de": "Uhrzeit (HH:MM)",
+            "es": "Hora (HH:MM)"
+          }
+        },
+        {
+          "key": "quality",
+          "type": "number",
+          "label": {
+            "en": "Quality (%, -1: none)",
+            "fr": "Qualité (%, -1 : aucune)",
+            "de": "Qualität (%, -1: keine)",
+            "es": "Calidad (%, -1: ninguna)"
+          }
+        },
+        {
+          "key": "quality_class",
+          "type": "string",
+          "label": {
+            "en": "Quality class",
+            "fr": "Classe de qualité",
+            "de": "Qualitätsklasse",
+            "es": "Clase de calidad"
+          },
+          "description": {
+            "en": "poor, fair, good, great or excellent.",
+            "fr": "poor, fair, good, great ou excellent.",
+            "de": "poor, fair, good, great oder excellent.",
+            "es": "poor, fair, good, great o excellent."
+          }
+        },
+        {
+          "key": "quality_label",
+          "type": "string",
+          "label": {
+            "en": "Quality, in words",
+            "fr": "Qualité, en toutes lettres",
+            "de": "Qualität, ausgeschrieben",
+            "es": "Calidad, en palabras"
+          }
+        },
+        {
+          "key": "change",
+          "type": "string",
+          "label": {
+            "en": "Change",
+            "fr": "Changement",
+            "de": "Änderung",
+            "es": "Cambio"
+          },
+          "description": {
+            "en": "new, up or down.",
+            "fr": "new, up ou down.",
+            "de": "new, up oder down.",
+            "es": "new, up o down."
+          }
+        },
+        {
+          "key": "previous_class",
+          "type": "string",
+          "label": {
+            "en": "Previous class",
+            "fr": "Classe précédente",
+            "de": "Vorherige Klasse",
+            "es": "Clase anterior"
+          },
+          "description": {
+            "en": "Empty for a new event.",
+            "fr": "Vide pour un nouvel événement.",
+            "de": "Leer bei einem neuen Ereignis.",
+            "es": "Vacío para un evento nuevo."
+          }
+        },
+        {
+          "key": "cloud_cover",
+          "type": "number",
+          "label": {
+            "en": "Cloud cover (%, -1: none)",
+            "fr": "Couverture nuageuse (%, -1 : aucune)",
+            "de": "Bewölkung (%, -1: keine)",
+            "es": "Nubosidad (%, -1: ninguna)"
+          }
+        },
+        {
+          "key": "direction",
+          "type": "number",
+          "label": {
+            "en": "Direction of the sun (°)",
+            "fr": "Direction du soleil (°)",
+            "de": "Richtung der Sonne (°)",
+            "es": "Dirección del sol (°)"
+          }
+        },
+        {
+          "key": "direction_label",
+          "type": "string",
+          "label": {
+            "en": "Direction (compass)",
+            "fr": "Direction (boussole)",
+            "de": "Richtung (Kompass)",
+            "es": "Dirección (brújula)"
+          }
+        },
+        {
+          "key": "golden_hour_start",
+          "type": "string",
+          "label": {
+            "en": "Golden hour start",
+            "fr": "Début de l’heure dorée",
+            "de": "Beginn der goldenen Stunde",
+            "es": "Inicio de la hora dorada"
+          }
+        },
+        {
+          "key": "golden_hour_end",
+          "type": "string",
+          "label": {
+            "en": "Golden hour end",
+            "fr": "Fin de l’heure dorée",
+            "de": "Ende der goldenen Stunde",
+            "es": "Fin de la hora dorada"
+          }
+        },
+        {
+          "key": "blue_hour_start",
+          "type": "string",
+          "label": {
+            "en": "Blue hour start",
+            "fr": "Début de l’heure bleue",
+            "de": "Beginn der blauen Stunde",
+            "es": "Inicio de la hora azul"
+          }
+        },
+        {
+          "key": "blue_hour_end",
+          "type": "string",
+          "label": {
+            "en": "Blue hour end",
+            "fr": "Fin de l’heure bleue",
+            "de": "Ende der blauen Stunde",
+            "es": "Fin de la hora azul"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        }
+      ]
+    },
+    {
+      "key": "magic_hour_started",
+      "label": {
+        "en": "Sunsethue: magic hour started",
+        "fr": "Sunsethue : début d’heure magique",
+        "de": "Sunsethue: magische Stunde beginnt",
+        "es": "Sunsethue: empieza la hora mágica"
+      },
+      "description": {
+        "en": "A golden hour or a blue hour starts, in the morning or in the evening.",
+        "fr": "Une heure dorée ou une heure bleue commence, le matin ou le soir.",
+        "de": "Eine goldene oder blaue Stunde beginnt, morgens oder abends.",
+        "es": "Empieza una hora dorada o una hora azul, por la mañana o por la tarde."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "required": false,
+          "description": {
+            "en": "Leave empty for any.",
+            "fr": "Laissez vide pour tous.",
+            "de": "Leer lassen für alle.",
+            "es": "Déjelo vacío para todos."
+          }
+        },
+        {
+          "key": "kind",
+          "type": "select",
+          "label": {
+            "en": "Magic hour",
+            "fr": "Heure magique",
+            "de": "Magische Stunde",
+            "es": "Hora mágica"
+          },
+          "description": {
+            "en": "Leave empty for any.",
+            "fr": "Laissez vide pour tous.",
+            "de": "Leer lassen für alle.",
+            "es": "Déjelo vacío para todos."
+          },
+          "options": [
+            {
+              "value": "golden_hour",
+              "label": {
+                "en": "Golden hour",
+                "fr": "Heure dorée",
+                "de": "Goldene Stunde",
+                "es": "Hora dorada"
+              }
+            },
+            {
+              "value": "blue_hour",
+              "label": {
+                "en": "Blue hour",
+                "fr": "Heure bleue",
+                "de": "Blaue Stunde",
+                "es": "Hora azul"
+              }
+            }
+          ],
+          "required": false
+        },
+        {
+          "key": "event_type",
+          "type": "select",
+          "label": {
+            "en": "Event",
+            "fr": "Événement",
+            "de": "Ereignis",
+            "es": "Evento"
+          },
+          "description": {
+            "en": "Leave empty for any.",
+            "fr": "Laissez vide pour tous.",
+            "de": "Leer lassen für alle.",
+            "es": "Déjelo vacío para todos."
+          },
+          "options": [
+            {
+              "value": "sunset",
+              "label": {
+                "en": "Sunset",
+                "fr": "Coucher de soleil",
+                "de": "Sonnenuntergang",
+                "es": "Puesta de sol"
+              }
+            },
+            {
+              "value": "sunrise",
+              "label": {
+                "en": "Sunrise",
+                "fr": "Lever de soleil",
+                "de": "Sonnenaufgang",
+                "es": "Amanecer"
+              }
+            }
+          ],
+          "required": false
+        },
+        {
+          "key": "quality_class",
+          "type": "multi_select",
+          "label": {
+            "en": "Qualities",
+            "fr": "Qualités",
+            "de": "Qualitäten",
+            "es": "Calidades"
+          },
+          "description": {
+            "en": "Leave empty for any.",
+            "fr": "Laissez vide pour tous.",
+            "de": "Leer lassen für alle.",
+            "es": "Déjelo vacío para todos."
+          },
+          "options": [
+            {
+              "value": "poor",
+              "label": {
+                "en": "Poor",
+                "fr": "Médiocre",
+                "de": "Schwach",
+                "es": "Pobre"
+              }
+            },
+            {
+              "value": "fair",
+              "label": {
+                "en": "Fair",
+                "fr": "Moyen",
+                "de": "Mäßig",
+                "es": "Regular"
+              }
+            },
+            {
+              "value": "good",
+              "label": {
+                "en": "Good",
+                "fr": "Bon",
+                "de": "Gut",
+                "es": "Bueno"
+              }
+            },
+            {
+              "value": "great",
+              "label": {
+                "en": "Great",
+                "fr": "Très bon",
+                "de": "Sehr gut",
+                "es": "Muy bueno"
+              }
+            },
+            {
+              "value": "excellent",
+              "label": {
+                "en": "Excellent",
+                "fr": "Exceptionnel",
+                "de": "Hervorragend",
+                "es": "Excelente"
+              }
+            }
+          ],
+          "required": false
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "kind",
+          "type": "string",
+          "label": {
+            "en": "Magic hour",
+            "fr": "Heure magique",
+            "de": "Magische Stunde",
+            "es": "Hora mágica"
+          },
+          "description": {
+            "en": "golden_hour or blue_hour.",
+            "fr": "golden_hour ou blue_hour.",
+            "de": "golden_hour oder blue_hour.",
+            "es": "golden_hour o blue_hour."
+          }
+        },
+        {
+          "key": "kind_label",
+          "type": "string",
+          "label": {
+            "en": "Magic hour, in words",
+            "fr": "Heure magique, en toutes lettres",
+            "de": "Magische Stunde, ausgeschrieben",
+            "es": "Hora mágica, en palabras"
+          }
+        },
+        {
+          "key": "starts_at",
+          "type": "string",
+          "label": {
+            "en": "Starts at (HH:MM)",
+            "fr": "Commence à (HH:MM)",
+            "de": "Beginnt um (HH:MM)",
+            "es": "Empieza a las (HH:MM)"
+          }
+        },
+        {
+          "key": "ends_at",
+          "type": "string",
+          "label": {
+            "en": "Ends at (HH:MM)",
+            "fr": "Finit à (HH:MM)",
+            "de": "Endet um (HH:MM)",
+            "es": "Termina a las (HH:MM)"
+          }
+        },
+        {
+          "key": "event_type",
+          "type": "string",
+          "label": {
+            "en": "Event",
+            "fr": "Événement",
+            "de": "Ereignis",
+            "es": "Evento"
+          },
+          "description": {
+            "en": "sunrise or sunset.",
+            "fr": "sunrise ou sunset.",
+            "de": "sunrise oder sunset.",
+            "es": "sunrise o sunset."
+          }
+        },
+        {
+          "key": "event_time",
+          "type": "string",
+          "label": {
+            "en": "Sunrise or sunset time",
+            "fr": "Heure du lever ou coucher",
+            "de": "Zeit des Auf- oder Untergangs",
+            "es": "Hora del amanecer o puesta"
+          }
+        },
+        {
+          "key": "quality",
+          "type": "number",
+          "label": {
+            "en": "Quality (%, -1: none)",
+            "fr": "Qualité (%, -1 : aucune)",
+            "de": "Qualität (%, -1: keine)",
+            "es": "Calidad (%, -1: ninguna)"
+          }
+        },
+        {
+          "key": "quality_class",
+          "type": "string",
+          "label": {
+            "en": "Quality class",
+            "fr": "Classe de qualité",
+            "de": "Qualitätsklasse",
+            "es": "Clase de calidad"
+          },
+          "description": {
+            "en": "poor, fair, good, great or excellent.",
+            "fr": "poor, fair, good, great ou excellent.",
+            "de": "poor, fair, good, great oder excellent.",
+            "es": "poor, fair, good, great o excellent."
+          }
+        },
+        {
+          "key": "quality_label",
+          "type": "string",
+          "label": {
+            "en": "Quality, in words",
+            "fr": "Qualité, en toutes lettres",
+            "de": "Qualität, ausgeschrieben",
+            "es": "Calidad, en palabras"
+          }
+        },
+        {
+          "key": "cloud_cover",
+          "type": "number",
+          "label": {
+            "en": "Cloud cover (%, -1: none)",
+            "fr": "Couverture nuageuse (%, -1 : aucune)",
+            "de": "Bewölkung (%, -1: keine)",
+            "es": "Nubosidad (%, -1: ninguna)"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "get_forecast",
+      "label": {
+        "en": "Get the sunset forecast",
+        "fr": "Obtenir la prévision du coucher",
+        "de": "Sonnenuntergangsvorhersage abrufen",
+        "es": "Obtener la previsión del ocaso"
+      },
+      "description": {
+        "en": "The forecast of a sunrise or sunset of a place, today to the day after. No credit used.",
+        "fr": "La prévision d’un lever ou coucher de soleil d’un lieu, d’aujourd’hui à après-demain. Aucun crédit utilisé.",
+        "de": "Die Vorhersage eines Sonnenauf- oder -untergangs eines Ortes, heute bis übermorgen. Ohne Credits.",
+        "es": "La previsión de una salida o puesta de sol de un lugar, de hoy a pasado mañana. Sin gastar créditos."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "required": false,
+          "description": {
+            "en": "Leave empty for the first place.",
+            "fr": "Laisser vide pour le premier lieu.",
+            "de": "Leer lassen für den ersten Ort.",
+            "es": "Dejar vacío para el primer lugar."
+          }
+        },
+        {
+          "key": "event_type",
+          "type": "select",
+          "default": "sunset",
+          "label": {
+            "en": "Event",
+            "fr": "Événement",
+            "de": "Ereignis",
+            "es": "Evento"
+          },
+          "options": [
+            {
+              "value": "sunset",
+              "label": {
+                "en": "Sunset",
+                "fr": "Coucher de soleil",
+                "de": "Sonnenuntergang",
+                "es": "Puesta de sol"
+              }
+            },
+            {
+              "value": "sunrise",
+              "label": {
+                "en": "Sunrise",
+                "fr": "Lever de soleil",
+                "de": "Sonnenaufgang",
+                "es": "Amanecer"
+              }
+            }
+          ]
+        },
+        {
+          "key": "day",
+          "type": "select",
+          "default": "today",
+          "label": {
+            "en": "Day",
+            "fr": "Jour",
+            "de": "Tag",
+            "es": "Día"
+          },
+          "options": [
+            {
+              "value": "today",
+              "label": {
+                "en": "Today",
+                "fr": "Aujourd’hui",
+                "de": "Heute",
+                "es": "Hoy"
+              }
+            },
+            {
+              "value": "tomorrow",
+              "label": {
+                "en": "Tomorrow",
+                "fr": "Demain",
+                "de": "Morgen",
+                "es": "Mañana"
+              }
+            },
+            {
+              "value": "day_after",
+              "label": {
+                "en": "Day after tomorrow",
+                "fr": "Après-demain",
+                "de": "Übermorgen",
+                "es": "Pasado mañana"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "available",
+          "type": "boolean",
+          "label": {
+            "en": "Forecast available",
+            "fr": "Prévision disponible",
+            "de": "Vorhersage verfügbar",
+            "es": "Previsión disponible"
+          }
+        },
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Date (YYYY-MM-DD)",
+            "fr": "Date (AAAA-MM-JJ)",
+            "de": "Datum (JJJJ-MM-TT)",
+            "es": "Fecha (AAAA-MM-DD)"
+          }
+        },
+        {
+          "key": "time",
+          "type": "string",
+          "label": {
+            "en": "Time (HH:MM)",
+            "fr": "Heure (HH:MM)",
+            "de": "Uhrzeit (HH:MM)",
+            "es": "Hora (HH:MM)"
+          }
+        },
+        {
+          "key": "quality",
+          "type": "number",
+          "label": {
+            "en": "Quality (%, -1: none)",
+            "fr": "Qualité (%, -1 : aucune)",
+            "de": "Qualität (%, -1: keine)",
+            "es": "Calidad (%, -1: ninguna)"
+          }
+        },
+        {
+          "key": "quality_class",
+          "type": "string",
+          "label": {
+            "en": "Quality class",
+            "fr": "Classe de qualité",
+            "de": "Qualitätsklasse",
+            "es": "Clase de calidad"
+          },
+          "description": {
+            "en": "poor, fair, good, great or excellent.",
+            "fr": "poor, fair, good, great ou excellent.",
+            "de": "poor, fair, good, great oder excellent.",
+            "es": "poor, fair, good, great o excellent."
+          }
+        },
+        {
+          "key": "quality_label",
+          "type": "string",
+          "label": {
+            "en": "Quality, in words",
+            "fr": "Qualité, en toutes lettres",
+            "de": "Qualität, ausgeschrieben",
+            "es": "Calidad, en palabras"
+          }
+        },
+        {
+          "key": "cloud_cover",
+          "type": "number",
+          "label": {
+            "en": "Cloud cover (%, -1: none)",
+            "fr": "Couverture nuageuse (%, -1 : aucune)",
+            "de": "Bewölkung (%, -1: keine)",
+            "es": "Nubosidad (%, -1: ninguna)"
+          }
+        },
+        {
+          "key": "direction",
+          "type": "number",
+          "label": {
+            "en": "Direction of the sun (°)",
+            "fr": "Direction du soleil (°)",
+            "de": "Richtung der Sonne (°)",
+            "es": "Dirección del sol (°)"
+          }
+        },
+        {
+          "key": "golden_hour_start",
+          "type": "string",
+          "label": {
+            "en": "Golden hour start",
+            "fr": "Début de l’heure dorée",
+            "de": "Beginn der goldenen Stunde",
+            "es": "Inicio de la hora dorada"
+          }
+        },
+        {
+          "key": "golden_hour_end",
+          "type": "string",
+          "label": {
+            "en": "Golden hour end",
+            "fr": "Fin de l’heure dorée",
+            "de": "Ende der goldenen Stunde",
+            "es": "Fin de la hora dorada"
+          }
+        },
+        {
+          "key": "blue_hour_start",
+          "type": "string",
+          "label": {
+            "en": "Blue hour start",
+            "fr": "Début de l’heure bleue",
+            "de": "Beginn der blauen Stunde",
+            "es": "Inicio de la hora azul"
+          }
+        },
+        {
+          "key": "blue_hour_end",
+          "type": "string",
+          "label": {
+            "en": "Blue hour end",
+            "fr": "Fin de l’heure bleue",
+            "de": "Ende der blauen Stunde",
+            "es": "Fin de la hora azul"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        }
+      ]
+    }
+  ]
+}
